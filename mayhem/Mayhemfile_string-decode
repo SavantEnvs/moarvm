@@ -1,0 +1,11 @@
+project: savantenvs/moarvm
+target: string-decode
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/string-decode/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz/bin/string_decode @@
+    afl: true
+    timeout: 10

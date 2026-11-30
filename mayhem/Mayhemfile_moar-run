@@ -1,0 +1,13 @@
+project: savantenvs/moarvm
+target: moar-run
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/moar-run/testsuite
+
+cmds:
+  # `moar file.moarvm`: unpack, validate and run the bytecode, including the deserialization frame
+  # (6model/serialization.c) and the interpreter/REPR ops it reaches.
+  - cmd: /mayhem/mayhem/out/fuzz/bin/moar @@
+    afl: true
+    timeout: 10

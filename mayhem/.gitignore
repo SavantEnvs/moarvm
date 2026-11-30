@@ -1,0 +1,4 @@
+# build outputs of mayhem/build.sh (prefixes for the oracle and the fuzz builds)
+/out/
+# upstream's .gitignore ignores anything named `moar` (the built binary); keep the target dir
+!/moar/

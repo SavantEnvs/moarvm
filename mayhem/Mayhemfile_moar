@@ -1,0 +1,13 @@
+project: savantenvs/moarvm
+target: moar
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/moar/testsuite
+
+cmds:
+  # Ported from the legacy integration: `moar --dump` dissects and disassembles a .moarvm file
+  # (bytecode.c segment parsing + bytecodedump.c op walking) without running it.
+  - cmd: /mayhem/mayhem/out/fuzz/bin/moar --dump @@
+    afl: true
+    timeout: 10
